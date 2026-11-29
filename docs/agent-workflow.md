@@ -26,7 +26,7 @@ Return:
 1. Current state and relevant files.
 2. Dependencies and prerequisites, and whether any is blocked.
 3. A small, ordered implementation plan.
-4. Acceptance criteria and how each will be verified.
+4. Acceptance criteria and how each will be verified, with the plan checklist of the issue-cycle skill (step 1) answered where it applies.
 5. Risks, assumptions and anything that touches the CFM checklist (docs/compliance/cfm.md).
 6. Exact commands to run.
 7. Expected files to create or modify.
@@ -41,7 +41,7 @@ Keep the scope limited to this issue. Do not implement future phases or silently
 ```text
 Follow AGENTS.md.
 
-Implement only the plan above (above Sm + Lo, the approved plan with any adjustments), on the feature branch <type>/<ISSUE-ID>-<slug> created from an up-to-date main.
+Implement only the plan above (above Sm + Lo, the approved plan with any adjustments), on the feature branch <type>/<ISSUE-ID>-<slug> created from an up-to-date main, in this thread's own git worktree.
 - Keep the diff focused. Explain any necessary deviation before making it.
 - Do not invent personal data, biographical text, course names, palette or logo. Missing data stays pendente.
 - Do not add a portrait or a brand source file to this repository.

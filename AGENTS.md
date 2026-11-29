@@ -36,6 +36,7 @@ Language, size and risk, and model policy: `~/.agents/claude/workflow.md` (repo 
 - **Language:** English for everything; site content in pt-BR (§2).
 - **Hi risk here:** a new published section or claim about her registration, training or care, and structured data (CFM checklist, §8); deploy and the `published` job; the private assets and their deploy key; switching an acquisition flag on. A plain text edit that passes the CFM checklist can be Lo (item 11).
 - **Model exceptions:** none
+- **Shared resources:** `make lighthouse` serves `dist/` on the fixed port 4322 (`lighthouserc.cjs`); run it in one worktree at a time. Everything else is per checkout (`astro dev` takes the next free port; the other checks use a random one).
 
 Dra. Victória is the content owner. Her texts, photo and written approvals arrive through Filipe.
 
@@ -50,7 +51,7 @@ One issue, one feature branch, one pull request.
    - Sm + Lo: plan and implement straight through to the PR.
    - Anything else: present the plan in the thread and stop. Do not edit code until Filipe approves the plan in the same thread, sometimes with adjustments that the Dev applies.
    - Hi risk or Lg size: the thread runs at Opus high effort, set when it starts; the Dev never switches its model or effort by itself; a switch happens only when Filipe decides it. A Hi-risk plan names the CFM items or the deploy path at stake; an Lg plan says whether to split the issue.
-5. Create the feature branch from an up-to-date `main` (§13).
+5. Create the feature branch from an up-to-date `main`, in the thread's own git worktree (§13).
 6. Implement the smallest coherent increment that satisfies the issue.
 7. Run the checks in §9 and the CFM checklist in §8. Fix regressions caused by the change.
 8. Update documentation and `PROJECT_STATUS.md` (current-phase ledger only; older narrative goes to `docs/status-log.md`).
@@ -160,7 +161,7 @@ Filipe makes the final decisions and approves significant changes.
 
 Before asking for the merge, check each item and update only what the verified evidence supports:
 
-- `ROADMAP.md`: the issue status, the seen half of its Risk and Size, a Changelog line, and Last updated.
+- `ROADMAP.md` changes twice per phase, not in every issue PR ("Size and risk" in `~/.agents/claude/workflow.md`). The phase's first issue writes the expected Risk and Size of every unrated issue of the phase. The phase's last open issue records its seen rating (`change-ledger set --seen-risk … --seen-size …`), runs `change-ledger roadmap --write`, and sets the Status of the phase's issues, a Changelog line and Last updated. Any other issue PR leaves the roadmap alone and gives its ratings to the ledger (`change-ledger finish --seen-risk … --seen-size …`) and the PR text; the exception is a scope change Filipe asks for in feedback, which updates that issue's row in the same commit.
 - `PROJECT_STATUS.md`: the phase table, Blockers, Next work, and Last updated.
 - `docs/status-log.md`: a new entry, with the PR's CI run and, if not yet recorded, the `published` run of the previous merge.
 - The PR's CI run passed, with the private-assets step executed (not skipped).
@@ -174,6 +175,7 @@ Prompts for planning, implementing and closing an issue are in [`docs/agent-work
 ## 13. Git
 
 - Branch per issue, from `main`: `<type>/<issue-id>-<short-slug>`, for example `feat/1.1-astro-base`.
+- One git worktree per issue thread, never the main checkout ("T3 threads" in `~/.agents/claude/workflow.md`). Never switch the branch of a checkout you did not create.
 - Use Conventional Commits.
 - Filipe's order to implement authorizes the Dev to commit, push its own feature branch, open the PR and read the CI. Never push `main`. Never force-push a branch someone else is reviewing.
 - Open one PR per issue. Never merge it.
