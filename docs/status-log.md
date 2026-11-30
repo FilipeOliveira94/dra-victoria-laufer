@@ -4,6 +4,22 @@ Chronological history of project status updates, newest first. The operational l
 
 ---
 
+### 2026-11-30 — Issue 7.3: SEO fixes from the weekly report
+
+Branch `fix/7.3-seo-fixes`, ordered by Filipe. Rated Sm + Med: the descriptions are new metadata text. Built from the valid findings of the 2026-11-30 SEO report; the findings that conflict with the CFM checklist (`Physician`, a specialty in the title) or that GitHub Pages decides (headers, cache, `/404.html`, `/index.html`) are out of scope (`ROADMAP.md` → 7.3).
+
+- **Descriptions:** `descricao` in `medica` and in each `paginas` entry, 120 to 155 characters by schema, used for the meta description and `og:description`. Home 128, Privacidade 137, Aviso legal 128 characters; each states only facts its page shows. The 404 keeps the identification line. They wait on her written approval before the merge.
+- **404:** `<meta name="robots" content="noindex">` in `dist/404.html`, through a `noindex` prop on `Base.astro`; the other pages have none.
+- **Sitemap:** each URL has `lastmod` from the page's review date: home 2026-11-19, `/privacidade/` and `/aviso-legal/` 2026-11-18.
+- **Header logo:** a link to `/` named "Página inicial"; the image keeps `alt=""`. Keyboard check (puppeteer, Chromium 1255) on `/privacidade/` at 320 and 1280 px: the second Tab focuses the link with a visible ring, Enter opens `/`, no horizontal scroll.
+- **Checks (local build, private assets):** `astro check` 0 errors; `npm run lint` passed (content 43 paths, JSON-LD 4 pages, 0 failing); axe 8 runs, 0 failing; requests 134, 0 failing; Lighthouse CI mobile assertions passed on 3 URLs.
+- **Indexing:** the report's `site:` search found nothing, but URL Inspection shows the home page indexed (last crawl 2026-11-20), so 7.1 stands. `/privacidade/` and `/aviso-legal/` are not indexed, and the sitemap shows "Erro temporário de processamento"; Filipe resubmits it.
+- Not run here: the HTTP to HTTPS redirect check from outside (this machine's shell may not call external hosts); Filipe runs it.
+
+`deploy.yml` runs on `main` since the last recorded one, each with `build`, `deploy` and `published` success: [run 45849346980](https://github.com/FilipeOliveira94/dra-victoria-laufer/actions/runs/45849346980) (`fa998f3`, PR #43), [run 45931103595](https://github.com/FilipeOliveira94/dra-victoria-laufer/actions/runs/45931103595) (`c20b3e1`, PR #44), [run 46303331175](https://github.com/FilipeOliveira94/dra-victoria-laufer/actions/runs/46303331175) (`790353d`, PR #46).
+
+---
+
 ### 2026-11-26 — Dependabot: five GitHub Actions majors merged, TypeScript 7 ignored
 
 Branch `docs/dependabot-actions-record`, ordered by Filipe. Docs only. Filipe merged the five GitHub Actions PRs one at a time, each after the `main` run of the previous one had finished. Every run below has `build` (private assets fetched, portrait and favicon check passed), `deploy` and `published` success.

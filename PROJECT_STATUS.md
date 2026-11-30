@@ -6,9 +6,9 @@ Operational ledger for the **current phase**. Issue backlog and acceptance text 
 | --- | --- |
 | Repository | [FilipeOliveira94/dra-victoria-laufer](https://github.com/FilipeOliveira94/dra-victoria-laufer) |
 | Published at | <https://dravictorialaufer.com.br/> (since 3.2; the github.io address redirects) |
-| Last updated | 2026-11-26 (Dependabot PRs #29 to #34 handled) |
+| Last updated | 2026-11-30 (7.3 SEO fixes in review) |
 | Current phase | Maintenance (phase 7 closed on 2026-11-25) |
-| Phase status | Phase 7 closed: 7.1 and 7.2 verified on 2026-11-25. Phases 0 to 5 closed: 0.1 to 0.3, 1.1 to 1.8, 2.1 to 2.6, 3.1, 3.2, 4.1, 5.1 and 5.2 verified (3.3 withdrawn). Phase 6 deferred (Filipe, 2026-11-19) |
+| Phase status | Phase 7 closed: 7.1 and 7.2 verified on 2026-11-25; 7.3 (SEO fixes) in review. Phases 0 to 5 closed: 0.1 to 0.3, 1.1 to 1.8, 2.1 to 2.6, 3.1, 3.2, 4.1, 5.1 and 5.2 verified (3.3 withdrawn). Phase 6 deferred (Filipe, 2026-11-19) |
 
 **Status values:** not started · in progress · delivered · verified · blocked · withdrawn
 
@@ -26,10 +26,11 @@ Maintenance. Phase 7 closed on 2026-11-25 with 7.1 (Search Console and Bing, hom
 
 ## Next work
 
-1. **Filipe, in the settings:** enable Dependabot security updates (the API still reports them disabled on 2026-11-25); never add `ASSETS_DEPLOY_KEY` to the Dependabot secrets ([runbook](docs/runbooks/maintenance.md)).
-2. **TypeScript 7:** Dependabot ignores 7.x since 2026-11-26 because `@astrojs/check` accepts only TypeScript 5 or 6; reopen #34 once a release accepts 7 ([runbook](docs/runbooks/maintenance.md)). The five GitHub Actions majors (#29 to #33) are merged.
-3. **Reminders:** the first semiannual review opens on 2027-01-01, the first run of its `actions/checkout` v7.0.1 pin; the renewal reminder runs monthly (domain expires 2028-11-18).
-4. Phase 6 (acquisition) stays deferred until Filipe reopens it.
+1. **7.3 in review:** the three meta descriptions need Dra. Victória's written approval before the merge (`ROADMAP.md` → 7.3). Filipe resubmits the sitemap in Search Console (temporary processing error on 2026-11-30) and runs `curl -sI http://dravictorialaufer.com.br/` and the `www` one to confirm a 301 to `https://dravictorialaufer.com.br/`.
+2. **Filipe, in the settings:** enable Dependabot security updates (the API still reports them disabled on 2026-11-25); never add `ASSETS_DEPLOY_KEY` to the Dependabot secrets ([runbook](docs/runbooks/maintenance.md)).
+3. **TypeScript 7:** Dependabot ignores 7.x since 2026-11-26 because `@astrojs/check` accepts only TypeScript 5 or 6; reopen #34 once a release accepts 7 ([runbook](docs/runbooks/maintenance.md)). The five GitHub Actions majors (#29 to #33) are merged.
+4. **Reminders:** the first semiannual review opens on 2027-01-01, the first run of its `actions/checkout` v7.0.1 pin; the renewal reminder runs monthly (domain expires 2028-11-18).
+5. Phase 6 (acquisition) stays deferred until Filipe reopens it.
 
 ## Blockers
 
@@ -43,6 +44,7 @@ None.
 | --- | --- | --- | --- |
 | 7.1 | Search Console and Bing Webmaster | Verified (home page indexed, 2026-11-25) | `docs/runbooks/search-console.md`; `docs/status-log.md` |
 | 7.2 | Maintenance | Verified (dispatch tests on `main`, 2026-11-25) | `docs/runbooks/maintenance.md`; `docs/status-log.md` |
+| 7.3 | SEO fixes from the 2026-11-30 report | In review (descriptions wait on her approval) | `ROADMAP.md` → 7.3; `docs/status-log.md` |
 
 Acceptance detail: `ROADMAP.md` → Phase 7. Phases 0 to 5: `ROADMAP.md` and `docs/status-log.md`.
 
@@ -52,10 +54,10 @@ Acceptance detail: `ROADMAP.md` → Phase 7. Phases 0 to 5: `ROADMAP.md` and `do
 
 | Validation | Detail |
 | --- | --- |
-| Date | 2026-11-26 |
-| Environment | GitHub Actions on `main`: the `deploy.yml` run after each Dependabot merge |
-| Checks | `build` with the private assets and the portrait check, `deploy` and `published`, after the merges of #29, #31, #33, #30 and #32 |
-| Result | All five runs succeeded, the last with no Node 20 deprecation warning. #34 (TypeScript 7) closed and 7.x ignored (`docs/status-log.md`) |
+| Date | 2026-11-30 |
+| Environment | Local build of `fix/7.3-seo-fixes` with the private assets |
+| Checks | `astro check`, build, `npm run lint`, axe (8 runs), requests, Lighthouse CI mobile, keyboard check of the header logo link at 320 and 1280 px |
+| Result | All passed (`docs/status-log.md`, 2026-11-30). The PR's CI run is cited in the PR |
 
 ---
 

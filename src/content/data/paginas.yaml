@@ -11,6 +11,7 @@ privacidade:
   ordem: 0
   titulo: Privacidade
   revisao: "2026-11-18"
+  descricao: "Privacidade no site de Dra. Victória Laufer, MÉDICA, CRM-SP 240550: sem cookies, sem formulários e sem ferramentas de análise de visitas."
   secoes:
     - titulo: O que este site coleta
       paragrafos:
@@ -43,6 +44,7 @@ aviso-legal:
   ordem: 1
   titulo: Aviso legal
   revisao: "2026-11-18"
+  descricao: "Aviso legal do site de Dra. Victória Laufer, MÉDICA, CRM-SP 240550: conteúdo informativo, que não substitui uma consulta médica."
   secoes:
     - titulo: Responsável
       paragrafos:

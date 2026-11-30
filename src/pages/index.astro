@@ -50,7 +50,12 @@ const lastId = nav.at(-1)?.id;
 const structuredData = jsonLd((await person(Astro.site!))!);
 ---
 
-<Base title={`${id.nome} · ${identification}`} nav={nav} structuredData={structuredData}>
+<Base
+  title={`${id.nome} · ${identification}`}
+  description={id.descricao}
+  nav={nav}
+  structuredData={structuredData}
+>
   <main id="conteudo" tabindex="-1">
     {/* DESIGN.md → First fold ("Caminho do jardim"): name and identity line as
         real text; the portrait in an arch inside a verde-claro clearing, with
