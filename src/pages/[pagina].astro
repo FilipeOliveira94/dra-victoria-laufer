@@ -17,7 +17,7 @@ const email = (await published('contato')).find((c) => c.tipo === 'email');
 const home = import.meta.env.BASE_URL;
 ---
 
-<Base title={`${page.titulo} · ${id.nome}`}>
+<Base title={`${page.titulo} · ${id.nome}`} description={page.descricao}>
   <main id="conteudo" tabindex="-1">
     <article class="legal wrap">
       <h1>{page.titulo}</h1>

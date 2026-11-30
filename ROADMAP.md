@@ -4,7 +4,7 @@ Issue-level plan for the portfolio site of Dra. Victória Laufer. This file is t
 
 | Roadmap | Current |
 | --- | --- |
-| Last updated | 2026-11-26 (Dependabot PRs #29 to #34 handled) |
+| Last updated | 2026-11-30 (7.3 SEO fixes in review) |
 | MVP | Phases 1 and 2 |
 | Related | [`PROJECT_STATUS.md`](PROJECT_STATUS.md), [`DECISIONS.md`](DECISIONS.md), [`AGENTS.md`](AGENTS.md), [`docs/compliance/cfm.md`](docs/compliance/cfm.md) |
 
@@ -31,7 +31,7 @@ Issue-level plan for the portfolio site of Dra. Victória Laufer. This file is t
 | 4 | Structured data: JSON-LD `Person` | 2.6 and 3.2 | Verified (4.1); closes with the 4.1 merge |
 | 5 | Content and E-E-A-T: privacy, legal notice, further evidence | 2.2, 2.6 | Verified (5.1 and 5.2); closed with the 5.2 merge |
 | 6 | Acquisition, off by default: invitation to schedule, care modality | 2.6, 4.1 | Deferred (Filipe, 2026-11-19); 6.1 and 6.2 unchanged. As planned, acquisition goes live only when she resumes seeing patients (Phase 6 goal) |
-| 7 | Monitoring: Search Console, maintenance | 1.1, 2.6, 3.2 | Verified (7.1 and 7.2); closed on 2026-11-25. The project is in maintenance |
+| 7 | Monitoring: Search Console, maintenance | 1.1, 2.6, 3.2 | Verified (7.1 and 7.2); closed on 2026-11-25. The project is in maintenance. 7.3 (SEO fixes from the 2026-11-30 report) ordered by Filipe on 2026-11-30, in review |
 
 Phases 0 to 5 and 7 are closed. Phase 7 closed on 2026-11-25 with 7.1 and 7.2 verified: the project is in maintenance, run by the reminders in [`docs/runbooks/maintenance.md`](docs/runbooks/maintenance.md). Phase 5 closed with the 5.2 merge (PR #26). Phase 6 is deferred by Filipe's decision (2026-11-19); its issues keep their scope and acceptance. Phase 4 closed with the 4.1 merge: the JSON-LD `Person` is on the live page. Blockers are listed in [`PROJECT_STATUS.md`](PROJECT_STATUS.md).
 
@@ -492,6 +492,21 @@ Removed in the final adjustments of the plan. There is no mailbox on the domain 
 - **After the merge:** GitHub dispatches only workflows present on the default branch, so the tests run on `main`: `domain-renewal.yml` with the default threshold (no issue) and with `threshold_days=9999` (issue opened, then closed); `semiannual-review.yml` (issue opened, then closed); Dependabot's first run in **Insights → Dependency graph → Dependabot**. Filipe enables Dependabot security updates in the repository settings (runbook).
 - **Verified (2026-11-25):** Dependabot active: its first run on 2026-11-20 opened PRs #29 to #34 (five GitHub Actions majors, one npm major), none auto-merged. Dispatch tests on `main`: `domain-renewal.yml` default threshold [run 45732311675](https://github.com/FilipeOliveira94/dra-victoria-laufer/actions/runs/45732311675), issue step skipped (723 days left); `threshold_days=9999` [run 45732325051](https://github.com/FilipeOliveira94/dra-victoria-laufer/actions/runs/45732325051), opened issue #39; again with #39 open [run 45732424110](https://github.com/FilipeOliveira94/dra-victoria-laufer/actions/runs/45732424110), nothing posted. `semiannual-review.yml` [run 45732338666](https://github.com/FilipeOliveira94/dra-victoria-laufer/actions/runs/45732338666) opened issue #40 with the template body; again with #40 open [run 45732435707](https://github.com/FilipeOliveira94/dra-victoria-laufer/actions/runs/45732435707), one comment on #40 and no new issue. #39 and #40 closed as tests. Dependabot security updates are still disabled (a setting for Filipe, outside the acceptance).
 
+### 7.3 SEO fixes from the 2026-11-30 report
+
+| Issue 7.3 | Detail |
+| --- | --- |
+| Status | `in review` (ordered by Filipe on 2026-11-30; the descriptions wait on her written approval) |
+| Expected/Seen Risk | Med/Med |
+| Expected/Seen Size | Sm/Sm |
+| Depends on | 1.6, 5.1, 7.1 |
+
+- **Objective:** fix the valid findings of the weekly SEO report of 2026-11-30.
+- **Scope:** one meta description per page (`descricao` in `medica` and `paginas`, 120 to 155 characters, facts the page already shows; the 404 keeps the identification line); `noindex` on the 404 page; `lastmod` in the sitemap from each page's review date; the header logo links to the home page.
+- **Out of scope:** `Physician` structured data and a specialty in the title (CFM checklist, C); security headers, cache lifetimes, `/404.html` answering 200 and the `/index.html` duplicate (set by GitHub Pages); `/favicon.ico` (inline icon by design); Twitter cards.
+- **Acceptance:** each page's description is its own and passes the CFM checklist, with her written approval; the built 404 has `noindex`; the sitemap lists `lastmod` for each URL; the header logo is a named link to `/`, reachable by keyboard; lint, axe, requests and Lighthouse pass.
+- **Indexing (2026-11-30):** the report's `site:` search found nothing, but URL Inspection shows the home page indexed. `/privacidade/` and `/aviso-legal/` are not indexed, and the sitemap shows a temporary processing error; Filipe resubmits it in Search Console. Neither is a site defect.
+
 ---
 
 ## Open questions
@@ -579,3 +594,4 @@ Answered during planning: the e-mail is `victorialaufersaude@gmail.com` (it may 
 | 2026-11-25 | 7.1 verified: Filipe confirmed the home page indexed in URL Inspection. Phase 7 now waits only on 7.2 |
 | 2026-11-25 | 7.2 verified: Dependabot active (PRs #29 to #34), dispatch tests on `main` opened and deduplicated issues #39 and #40, both closed. Phase 7 closed; the project is in maintenance |
 | 2026-11-26 | Dependabot: the five GitHub Actions majors merged one at a time (#29 `upload-artifact` 7, #31 `setup-node` 7, #33 `checkout` 7, #30 `deploy-pages` 5, #32 `upload-pages-artifact` 5), each `main` run with `build`, `deploy` and `published` success; #34 (TypeScript 7) closed and 7.x ignored until `@astrojs/check` accepts it |
+| 2026-11-30 | 7.3 added and built: per-page meta descriptions, `noindex` on the 404, sitemap `lastmod`, header logo linked home. The home page is still indexed; the report's `site:` result was wrong |

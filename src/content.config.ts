@@ -22,6 +22,9 @@ const complete = <T extends z.ZodRawShape>(shape: T) =>
 const text = z.string().trim().min(1);
 const year = z.number().int().min(2000).max(2100);
 const order = z.number().int().nonnegative();
+// Meta and Open Graph description of a page (issue 7.3): facts the page already
+// shows, in the length search results display without cutting.
+const descricao = z.string().trim().min(120).max(155);
 
 // medica: identification and the text "Sobre", written by her.
 const medica = defineCollection({
@@ -44,6 +47,8 @@ const medica = defineCollection({
       consultaCrm: z.literal('https://guiamedico.cremesp.org.br/'),
       // Issue 5.2: the date she approved the home page content, shown on it.
       revisao: z.iso.date(),
+      // Issue 7.3: the home page's meta description.
+      descricao,
     }),
   ]),
 });
@@ -122,6 +127,8 @@ const paginas = defineCollection({
       titulo: text,
       // Date of the text's last review, shown on the page.
       revisao: z.iso.date(),
+      // Issue 7.3: the page's meta description.
+      descricao,
       secoes: z
         .array(
           z.strictObject({

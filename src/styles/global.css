@@ -186,6 +186,9 @@ main:focus {
   padding-block: var(--space-md);
 }
 
+.site-logo-link {
+  display: block;
+}
 .site-logo {
   display: block;
   width: auto;
