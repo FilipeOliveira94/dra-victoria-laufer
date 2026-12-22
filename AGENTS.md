@@ -24,7 +24,7 @@ Development flow in force since 2026-11-24.
 | Role | Who | Does |
 | --- | --- | --- |
 | Owner | Filipe | Picks the issue, approves plans, reviews the PR and merges it (GitHub deletes the merged branch automatically). Final say on scope, architecture and brand. Relays content and approvals from Dra. Victória |
-| Dev | Claude in T3 Code (Claude Opus 5.5) | Per issue: plan, then implement on a new branch from an up-to-date `main`, run the checks, commit, push the branch and open the PR with a summary. Never merges |
+| Dev | Claude in T3 Code (Claude Opus) | Per issue: plan, then implement on a new branch from an up-to-date `main`, run the checks, commit, push the branch and open the PR with a summary. Never merges |
 
 There are no PO or Reviewer bots and no review subagents in this project (see "Agent workflow" below). No agent merges, deletes a branch or pushes `main`.
 
@@ -32,7 +32,7 @@ There are no PO or Reviewer bots and no review subagents in this project (see "A
 
 Language, size and risk, and model policy: `~/.agents/claude/workflow.md` (repo `FilipeOliveira94/agent-config`).
 
-- **Profile:** solo. Claude Opus 5.5 plans and implements; no reviewer subagents.
+- **Profile:** solo. Claude Opus plans and implements; no reviewer subagents.
 - **Language:** English for everything; site content in pt-BR (§2).
 - **Hi risk here:** a new published section or claim about her registration, training or care, and structured data (CFM checklist, §8); deploy and the `published` job; the private assets and their deploy key; switching an acquisition flag on. A plain text edit that passes the CFM checklist can be Lo (item 11).
 - **Model exceptions:** none
