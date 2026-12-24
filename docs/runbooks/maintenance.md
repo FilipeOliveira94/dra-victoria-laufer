@@ -6,16 +6,16 @@ Three automatic reminders. None of them changes the site, merges a pull request 
 
 | Reminder | Where | When | Opens |
 | --- | --- | --- | --- |
-| Dependency updates | [`.github/dependabot.yml`](../../.github/dependabot.yml) | npm weekly; GitHub Actions monthly | Pull requests |
-| Semiannual review | [`.github/workflows/semiannual-review.yml`](../../.github/workflows/semiannual-review.yml), checklist in [`.github/ISSUE_TEMPLATE/revisao-semestral.md`](../../.github/ISSUE_TEMPLATE/revisao-semestral.md) | January 1 and July 1, 12:00 UTC | Issue "Revisão semestral" |
-| Domain renewal | [`.github/workflows/domain-renewal.yml`](../../.github/workflows/domain-renewal.yml) | 1st of each month, 12:00 UTC | Issue "Renovar o domínio dravictorialaufer.com.br (vence em AAAA-MM-DD)" with 60 days or fewer left |
+| Dependency updates | [`.github/dependabot.yml`](../../.github/dependabot.yml) | npm and GitHub Actions weekly, on Saturday | Pull requests |
+| Semiannual review | [`.github/workflows/semiannual-review.yml`](../../.github/workflows/semiannual-review.yml), checklist in [`.github/ISSUE_TEMPLATE/revisao-semestral.md`](../../.github/ISSUE_TEMPLATE/revisao-semestral.md) | January 1 and July 1, 23:00 UTC | Issue "Revisão semestral" |
+| Domain renewal | [`.github/workflows/domain-renewal.yml`](../../.github/workflows/domain-renewal.yml) | 1st of each month, 23:00 UTC | Issue "Renovar o domínio dravictorialaufer.com.br (vence em AAAA-MM-DD)" with 60 days or fewer left |
 
 The two workflows have only `issues: write`, plus `contents: read` in the semiannual review for the checkout of the template (`actions/checkout` pinned by commit SHA, v7.0.1), use the automatic `GITHUB_TOKEN` and no secret, and post nothing when an issue with the same title (semiannual review) or the same title prefix (renewal) is already open. `deploy.yml` is not involved.
 
 ## Dependabot
 
 - **npm**, weekly: every minor and patch bump of the week goes into one grouped pull request (`minor-and-patch`); each major bump gets its own pull request.
-- **GitHub Actions**, monthly: one pull request per action.
+- **GitHub Actions**, weekly: one pull request per action.
 - **No auto-merge.** Each Dependabot pull request follows the normal flow ([`AGENTS.md`](../../AGENTS.md) §4): its CI run (`deploy.yml`, `build` job) must pass, and Filipe reviews and merges it. A merge deploys the site, so read the `published` job of its run.
 - **Rating** (Size and Risk; [`AGENTS.md`](../../AGENTS.md) §4 item 11; extension authorized by Filipe on 2026-11-20):
   - An npm **patch** bump is Sm + Lo.
