@@ -7,7 +7,7 @@ name: semiannual-review
 
 on:
   schedule:
-    - cron: "0 12 1 1,7 *" # 12:00 UTC, 09:00 in São Paulo
+    - cron: "0 23 1 1,7 *" # 23:00 UTC, 20:00 in São Paulo
   workflow_dispatch:
 
 permissions:

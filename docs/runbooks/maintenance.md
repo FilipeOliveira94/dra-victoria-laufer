@@ -6,9 +6,9 @@ Three automatic reminders. None of them changes the site, merges a pull request 
 
 | Reminder | Where | When | Opens |
 | --- | --- | --- | --- |
-| Dependency updates | [`.github/dependabot.yml`](../../.github/dependabot.yml) | npm weekly; GitHub Actions monthly | Pull requests |
-| Semiannual review | [`.github/workflows/semiannual-review.yml`](../../.github/workflows/semiannual-review.yml), checklist in [`.github/ISSUE_TEMPLATE/revisao-semestral.md`](../../.github/ISSUE_TEMPLATE/revisao-semestral.md) | January 1 and July 1, 12:00 UTC | Issue "Revisão semestral" |
-| Domain renewal | [`.github/workflows/domain-renewal.yml`](../../.github/workflows/domain-renewal.yml) | 1st of each month, 12:00 UTC | Issue "Renovar o domínio dravictorialaufer.com.br (vence em AAAA-MM-DD)" with 60 days or fewer left |
+| Dependency updates | [`.github/dependabot.yml`](../../.github/dependabot.yml) | npm weekly, on Saturday; GitHub Actions monthly | Pull requests |
+| Semiannual review | [`.github/workflows/semiannual-review.yml`](../../.github/workflows/semiannual-review.yml), checklist in [`.github/ISSUE_TEMPLATE/revisao-semestral.md`](../../.github/ISSUE_TEMPLATE/revisao-semestral.md) | January 1 and July 1, 23:00 UTC | Issue "Revisão semestral" |
+| Domain renewal | [`.github/workflows/domain-renewal.yml`](../../.github/workflows/domain-renewal.yml) | 1st of each month, 23:00 UTC | Issue "Renovar o domínio dravictorialaufer.com.br (vence em AAAA-MM-DD)" with 60 days or fewer left |
 
 The two workflows have only `issues: write`, plus `contents: read` in the semiannual review for the checkout of the template (`actions/checkout` pinned by commit SHA, v7.0.1), use the automatic `GITHUB_TOKEN` and no secret, and post nothing when an issue with the same title (semiannual review) or the same title prefix (renewal) is already open. `deploy.yml` is not involved.
 
